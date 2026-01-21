@@ -24,11 +24,16 @@ import { remarkExcerpt } from "./src/plugins/remark-excerpt.js";
 import { remarkReadingTime } from "./src/plugins/remark-reading-time.mjs";
 import { pluginCustomCopyButton } from "./src/plugins/expressive-code/custom-copy-button.js";
 
+import cloudflareAdaptor from "@astrojs/cloudflare";
+import netlifyAdaptor from "@astrojs/netlify";
+
 // https://astro.build/config
 export default defineConfig({
+	adapter: netlifyAdaptor(),
+	output : "static",
 	site: "https://fuwari.vercel.app/",
 	base: "/",
-	trailingSlash: "always",
+	trailingSlash: "ignore",
 	integrations: [
 		tailwind({
 			nesting: true,
